@@ -1,0 +1,39 @@
+{
+  "lines": [
+    {"name": "features", "stations": [
+      {"name": "orders"},
+      {"name": "build", "worker": "line"},
+      {"name": "done"}
+    ]}
+  ],
+  "workers": [{"name": "line"}, {"name": "person"}],
+  "workflows": [
+    {"name": "build", "steps": [
+      {"name": "copy", "actor": "script"},
+      {"name": "kit", "actor": "script"},
+      {"name": "specify", "actor": "builder"},
+      {"name": "interview", "actor": "builder", "on": {"answered": "interview"}},
+      {"name": "plan", "actor": "builder"},
+      {"name": "review", "actor": "reviewer", "on": {"failed": "plan"}},
+      {"name": "tests", "actor": "tester", "on": {"again": "tests"}},
+      {"name": "tasks", "actor": "builder"},
+      {"name": "dispute", "actor": "tester"},
+      {"name": "implement", "actor": "builder", "on": {"disputed": "dispute"}},
+      {"name": "run", "actor": "script", "on": {"failed": "implement"}},
+      {"name": "certify", "actor": "script", "on": {"failed": "implement"}},
+      {"name": "demo", "actor": "demo", "on": {"failed": "implement"}},
+      {"name": "approve", "actor": "person", "on": {"rejected": "implement"}}
+    ]},
+    {"name": "fix", "steps": [{"name": "fix", "actor": "person"}]}
+  ],
+  "routings": [
+    {"kind": "feature", "version": 1, "operations": [
+      {"at": "orders"},
+      {"at": "build", "run": "build"},
+      {"at": "done"}
+    ]}
+  ],
+  "hold": {"worker": "person", "run": "fix"},
+  "hooks": {"perform": ["python3", "step.py"], "check": [], "parts": []},
+  "events": []
+}

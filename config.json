@@ -1,0 +1,13 @@
+{
+  "app": "../my-app",
+  "base": "main",
+  "test": "python -m pytest -q",
+  "check": "",
+  "tests": "tests/acceptance",
+  "broken": "SyntaxError|IndentationError|errors? during collection|fixture '.*' not found",
+  "specify": "specify",
+  "model": "sonnet",
+  "budget": 5,
+  "rounds": 3,
+  "disputes": 2
+}

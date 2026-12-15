@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs the factory and its workers until you stop it (Ctrl-C). What's on the line is kept in features.db.
+cd "$(dirname "$0")" || exit 1
+H="${HARNESS:-../factory/target/release/harness}"
+PORT="${PORT:-7880}"
+"$H" serve factory.json --db features.db --port "$PORT" &
+S=$!
+trap 'kill $S 2>/dev/null' EXIT INT TERM
+sleep 1
+"$H" work --url "http://127.0.0.1:$PORT" --name spec-kit --free line=1 --free person=1
