@@ -4,6 +4,8 @@ A configuration that runs [GitHub Spec Kit](https://github.com/github/spec-kit)'
 
 Spec Kit is GitHub's, MIT licensed. This repository is only a factory configuration that drives it: a routing (`factory.json`), a step runner (`step.py`) and short prompts. Nothing from Spec Kit is copied in here; the `kit` step runs `specify init` in your app. CodeMySpec is not built on Spec Kit.
 
+New to the idea? Read [what a software factory is](https://codemyspec.com/blog/software-factory). For CodeMySpec's own line on the same engine, see the [CodeMySpec harness](https://github.com/Code-My-Spec/codemyspec-harness).
+
 ## What it does
 
 You order a feature in plain words. The factory builds it in a git worktree of your app, on the branch `feature/<key>`:
