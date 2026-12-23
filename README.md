@@ -73,6 +73,8 @@ Start the factory and its workers (`HARNESS=` if your engine is somewhere other 
 ./up
 ```
 
+One feature is built at a time, and it keeps its place while it waits for you. The others wait in `orders`. To build more at once, raise `count` in `factory.json`.
+
 Order a feature, in another terminal. The key names the branch and the spec folder; the note is your request:
 
 ```sh
@@ -118,7 +120,7 @@ At hold, read the last evidence, put it right, and send it back with `{"name": "
 
 ## Files
 
-- `factory.json`: the line, the workflow and the routing for a `feature`.
+- `factory.json`: the stocks, the line, the workflow and the routing for a `feature`.
 - `step.py`: runs each step. Prints a verdict; no verdict means it waits for you.
 - `prompts/`: one short prompt per agent step.
 - `config.json`: your app and its test command.

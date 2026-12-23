@@ -1,10 +1,7 @@
 {
+  "stocks": ["orders", "done"],
   "lines": [
-    {"name": "features", "stations": [
-      {"name": "orders"},
-      {"name": "build", "worker": "line"},
-      {"name": "done"}
-    ]}
+    {"name": "features", "count": 1, "stations": [{"name": "build", "worker": "line"}]}
   ],
   "workers": [{"name": "line"}, {"name": "person"}],
   "workflows": [
@@ -34,6 +31,6 @@
     ]}
   ],
   "hold": {"worker": "person", "run": "fix"},
-  "hooks": {"perform": ["python3", "step.py"], "check": [], "parts": []},
+  "hooks": {"perform": ["python3", "step.py"]},
   "events": []
 }
